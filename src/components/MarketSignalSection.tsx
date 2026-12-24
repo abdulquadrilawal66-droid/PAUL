@@ -71,6 +71,7 @@ export function MarketSignalSection() {
   const [loading, setLoading] = useState<boolean>(Boolean(PAUL_CONFIG.pairAddress));
   const [fetchError, setFetchError] = useState<boolean>(false);
   const [iframeLoaded, setIframeLoaded] = useState<boolean>(false);
+  const [chartInteractive, setChartInteractive] = useState<boolean>(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
 
   const hasConfiguredPair = Boolean(PAUL_CONFIG.pairAddress.trim());
@@ -132,6 +133,16 @@ export function MarketSignalSection() {
 
     return () => window.clearInterval(interval);
   }, [fetchMarketData, hasConfiguredPair]);
+
+  // Allow pressing Escape to re-lock chart so page scrolling resumes immediately
+  useEffect(() => {
+    if (!chartInteractive) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setChartInteractive(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [chartInteractive]);
 
   useEffect(() => {
     const prefersReduced =
@@ -346,8 +357,13 @@ export function MarketSignalSection() {
             </div>
           </div>
 
-          {/* Interactive Chart Surface */}
-          <div className="relative w-full h-[460px] sm:h-[540px] lg:h-[600px] bg-[#060D19]">
+          {/* Interactive Chart Surface (scroll-safe by default; click to unlock zoom/pan) */}
+          <div
+            className="relative w-full h-[460px] sm:h-[540px] lg:h-[600px] bg-[#060D19]"
+            onPointerLeave={() => {
+              if (chartInteractive) setChartInteractive(false);
+            }}
+          >
             {hasConfiguredPair ? (
               <>
                 {!iframeLoaded && (
@@ -358,16 +374,45 @@ export function MarketSignalSection() {
                     </p>
                   </div>
                 )}
+
                 <iframe
                   key={embedUrl}
                   src={embedUrl}
                   title="$PAUL / SOL Live DexScreener Chart"
                   onLoad={() => setIframeLoaded(true)}
                   loading="lazy"
-                  className="w-full h-full border-0 bg-[#060D19]"
+                  className={`w-full h-full border-0 bg-[#060D19] transition-opacity ${
+                    chartInteractive ? 'pointer-events-auto' : 'pointer-events-none'
+                  }`}
                   allow="clipboard-write"
                   sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 />
+
+                {/* Transparent scroll-passthrough shield when locked so wheel/touch always scrolls the page */}
+                {iframeLoaded && !chartInteractive && (
+                  <button
+                    type="button"
+                    onClick={() => setChartInteractive(true)}
+                    aria-label="Enable interactive chart zoom and pan"
+                    className="group absolute inset-0 z-20 flex items-end justify-end p-4 sm:p-5 bg-transparent cursor-pointer touch-pan-y focus-visible:outline-none"
+                  >
+                    <span className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#08111F]/92 text-[#12FF1A] border-2 border-[#12FF1A] shadow-[4px_4px_0_#0B1221] font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:bg-[#12FF1A] group-hover:text-[#08111F]">
+                      Click to Interact · Scroll Safe
+                    </span>
+                  </button>
+                )}
+
+                {/* Lock button while interactive mode is active */}
+                {iframeLoaded && chartInteractive && (
+                  <button
+                    type="button"
+                    onClick={() => setChartInteractive(false)}
+                    aria-label="Lock chart to resume page scrolling"
+                    className="absolute bottom-4 right-4 sm:bottom-5 sm:right-5 z-20 inline-flex items-center gap-2 px-3.5 py-2 bg-[#12FF1A] text-[#08111F] border-2 border-[#0B1221] shadow-[4px_4px_0_#0B1221] font-mono text-[11px] font-bold uppercase tracking-[0.14em] cursor-pointer hover:bg-[#38FF3E] transition-colors"
+                  >
+                    Done · Resume Scroll
+                  </button>
+                )}
               </>
             ) : (
               /* Designed Pre-Launch State */
