@@ -1,0 +1,6 @@
+{
+  "name": "$PAUL — Breaking the Internet",
+  "description": "Breaking the internet. The alien has landed. $PAUL is an intercepted alien broadcast turned community-driven meme movement on Solana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
