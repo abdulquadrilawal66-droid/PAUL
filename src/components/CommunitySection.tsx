@@ -9,9 +9,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface CommunitySectionProps {
   onVerifyClick: () => void;
+  onCopyCA: () => void;
+  copiedCA: boolean;
 }
 
-export function CommunitySection({ onVerifyClick }: CommunitySectionProps) {
+export function CommunitySection({
+  onVerifyClick,
+  onCopyCA,
+  copiedCA,
+}: CommunitySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const alienCardRef = useRef<HTMLDivElement>(null);
   const alienRef = useRef<HTMLDivElement>(null);
@@ -178,31 +184,42 @@ export function CommunitySection({ onVerifyClick }: CommunitySectionProps) {
             <div className="comm-stagger bg-[#08111F] text-[#F3F1EA] border-2 border-[#0B1221] shadow-[6px_6px_0_#12FF1A] p-6 sm:p-7 transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5">
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#12FF1A]">
                 <Radio className="w-3.5 h-3.5" />
-                <span>CA Drops Soon</span>
+                <span>Official CA · Live</span>
               </div>
               <h3 className="mt-3 font-display-tight text-3xl font-black uppercase text-[#F3F1EA]">
-                Get Ready for the Takeover
+                Verified on Solana
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-[#D8DEE9]">
-                No early links. No fakes. Only the real {PAUL_CONFIG.ticker}. CA
-                will be announced first on {PAUL_CONFIG.handle}.
+                Always double-check against {PAUL_CONFIG.handle}. No fakes. Only
+                the real {PAUL_CONFIG.ticker}.
               </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <a
-                  href={PAUL_CONFIG.xUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#12FF1A] text-[#08111F] font-mono text-xs font-bold uppercase tracking-wider hover:bg-[#38FF3E] transition-colors"
+              <code className="mt-3 block font-mono text-[11px] text-[#12FF1A] bg-[#0B1221] border border-[#12FF1A]/30 px-3 py-2 break-all">
+                {PAUL_CONFIG.contractAddress}
+              </code>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={onCopyCA}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#12FF1A] text-[#08111F] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-[#38FF3E] transition-colors"
                 >
-                  Verify on X
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                  {copiedCA ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      Copy CA
+                    </>
+                  )}
+                </button>
                 <button
                   type="button"
                   onClick={onVerifyClick}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-[#F3F1EA]/40 text-[#F3F1EA] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer hover:border-[#12FF1A] hover:text-[#12FF1A] transition-colors"
                 >
-                  Read Steps
+                  How to Buy
                 </button>
               </div>
             </div>

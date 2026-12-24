@@ -92,8 +92,8 @@ export function JoinCtaSection({ onVerifyClick }: JoinCtaSectionProps) {
 
             <p className="join-reveal mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#D8DEE9]">
               A meme. A movement. A community. Join the Alien Army on Telegram,
-              follow {PAUL_CONFIG.handle} on X, and get ready for the official{' '}
-              {PAUL_CONFIG.ticker} CA drop on {PAUL_CONFIG.chain}.
+              follow {PAUL_CONFIG.handle} on X, and grab the verified{' '}
+              {PAUL_CONFIG.ticker} contract on {PAUL_CONFIG.chain}.
             </p>
 
             <div className="join-reveal mt-9 flex flex-wrap items-center gap-4">

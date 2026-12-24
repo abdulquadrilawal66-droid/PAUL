@@ -15,7 +15,11 @@ export const PAUL_CONFIG = {
   xUrl: 'https://x.com/ThePaulToken?s=20',
   telegramUrl: 'https://t.me/paultoken',
   telegramHandle: 't.me/paultoken',
-  contractAddress: 'CA drops soon — announced first on @ThePaulToken',
+  contractAddress: '29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump',
+  chartUrl:
+    'https://dexscreener.com/solana/29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump',
+  jupiterUrl:
+    'https://jup.ag/swap/SOL-29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump',
   chain: 'Solana',
   channel: 'CH. 51',
 } as const;
@@ -47,7 +51,7 @@ export const ORIGIN_LOGS: OriginLogEntry[] = [
     title: 'CLEAN. FAIR. COMMUNITY FIRST.',
     meta: 'TICKER: $PAUL · CHAIN: SOLANA · TAX: 0/0',
     body: 'Supply: 1,000,000,000. Liquidity: Locked at launch. Team allocation: None / fully renounced. No hidden wallets. No bullshit. Built for the long game and real community growth.',
-    note: 'CA drops soon — announced first on @ThePaulToken.',
+    note: 'Official CA: 29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump — always verify via @ThePaulToken.',
   },
   {
     id: 'roadmap',
@@ -110,7 +114,7 @@ export const SIGNAL_CHANNELS: SignalChannel[] = [
 export const HOW_TO_BUY_STEPS = [
   'Set up Phantom or Solflare wallet.',
   'Load up SOL.',
-  'Wait for official CA drop from @ThePaulToken.',
+  'Copy the official CA: 29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump.',
   'Swap on Jupiter or Raydium using the verified contract only.',
 ] as const;
 

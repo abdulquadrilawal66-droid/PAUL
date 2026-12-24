@@ -1,11 +1,12 @@
-import { ArrowUpRight } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { ASSETS, PAUL_CONFIG } from '../lib/constants';
 
 interface FooterProps {
-  onVerifyClick: () => void;
+  onCopyCA: () => void;
+  copiedCA: boolean;
 }
 
-export function Footer({ onVerifyClick }: FooterProps) {
+export function Footer({ onCopyCA, copiedCA }: FooterProps) {
   return (
     <footer className="bg-[#F3F1EA] text-[#0B1221] py-12 sm:py-16">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -30,7 +31,7 @@ export function Footer({ onVerifyClick }: FooterProps) {
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-[#4A5466]">
               A meme. A movement. A community. {PAUL_CONFIG.ticker} on{' '}
-              {PAUL_CONFIG.chain}. CA drops soon.
+              {PAUL_CONFIG.chain}.
             </p>
             <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#4A5466]">
               <a
@@ -51,7 +52,14 @@ export function Footer({ onVerifyClick }: FooterProps) {
                 Telegram
               </a>
               <span aria-hidden="true">·</span>
-              <span>Chart (soon)</span>
+              <a
+                href={PAUL_CONFIG.chartUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0B1221] font-semibold underline decoration-[#12FF1A] underline-offset-4 hover:text-[#0A8F0F] transition-colors"
+              >
+                Chart
+              </a>
             </p>
           </div>
 
@@ -99,22 +107,31 @@ export function Footer({ onVerifyClick }: FooterProps) {
             </ul>
           </div>
 
-          {/* Official CA status & Replay */}
+          {/* Official CA Copy */}
           <div className="md:col-span-4">
             <span className="block font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A5466] mb-4">
               Official Contract Address
             </span>
             <button
               type="button"
-              onClick={onVerifyClick}
+              onClick={onCopyCA}
               className="w-full text-left flex items-center justify-between gap-3 px-4 py-3 bg-[#EAE7DD] border-2 border-[#0B1221] hover:bg-[#12FF1A] transition-colors cursor-pointer"
             >
               <span className="font-mono text-[11px] sm:text-xs font-semibold text-[#0B1221] truncate">
                 {PAUL_CONFIG.contractAddress}
               </span>
               <span className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase">
-                Info
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                {copiedCA ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    Copy
+                    <Copy className="w-3.5 h-3.5" />
+                  </>
+                )}
               </span>
             </button>
           </div>

@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { Check, Copy } from 'lucide-react';
 import { ASSETS, PAUL_CONFIG } from '../lib/constants';
 
 interface HeroSectionProps {
   ready: boolean;
-  onVerifyClick: () => void;
+  onCopyCA: () => void;
+  copiedCA: boolean;
 }
 
-export function HeroSection({ ready, onVerifyClick }: HeroSectionProps) {
+export function HeroSection({ ready, onCopyCA, copiedCA }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const perspectiveWrapRef = useRef<HTMLDivElement>(null);
@@ -283,13 +285,13 @@ export function HeroSection({ ready, onVerifyClick }: HeroSectionProps) {
               </a>
             </div>
 
-            {/* Official Contract Address Status Strip (opens verification modal until live CA exists) */}
+            {/* Official Contract Address Copy Strip */}
             <div ref={caRef} className="mt-6">
               <button
                 type="button"
-                onClick={onVerifyClick}
+                onClick={onCopyCA}
                 className="group inline-flex items-center gap-2 text-left py-1.5 pr-2 cursor-pointer max-w-full"
-                aria-label="View official contract address status"
+                aria-label="Copy official contract address"
               >
                 <span className="font-sans text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#0B1221] shrink-0">
                   Official CA:
@@ -297,8 +299,15 @@ export function HeroSection({ ready, onVerifyClick }: HeroSectionProps) {
                 <span className="font-mono text-[11px] sm:text-[12px] text-[#4A5466] group-hover:text-[#0B1221] transition-colors truncate">
                   {PAUL_CONFIG.contractAddress}
                 </span>
-                <span className="inline-flex items-center gap-1 shrink-0 font-mono text-[11px] font-bold uppercase text-[#0B1221] group-hover:text-[#0A8F0F] group-hover:translate-x-0.5 transition-all">
-                  →
+                <span className="inline-flex items-center gap-1 shrink-0 font-mono text-[11px] font-bold uppercase text-[#0B1221] group-hover:text-[#0A8F0F] transition-colors">
+                  {copiedCA ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#0A8F0F]" />
+                      <span className="text-[#0A8F0F]">Copied</span>
+                    </>
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
                 </span>
               </button>
             </div>
