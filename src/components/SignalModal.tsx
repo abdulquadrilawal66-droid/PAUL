@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { ExternalLink, X } from 'lucide-react';
-import { HOW_TO_BUY_STEPS, PAUL_CONFIG } from '../lib/constants';
-import { BroadcastMark } from './BroadcastMark';
+import { ASSETS, HOW_TO_BUY_STEPS, PAUL_CONFIG } from '../lib/constants';
 
 interface SignalModalProps {
   open: boolean;
@@ -52,7 +51,14 @@ export function SignalModal({ open, onClose }: SignalModalProps) {
 
         <div className="p-6 sm:p-7">
           <div className="flex items-center gap-3 mb-4">
-            <BroadcastMark className="w-9 h-9 text-[#0B1221]" />
+            <img
+              src={ASSETS.navLogo}
+              alt="$PAUL logo"
+              loading="eager"
+              decoding="sync"
+              referrerPolicy="no-referrer"
+              className="w-11 h-11 object-contain mix-blend-multiply shrink-0"
+            />
             <h2
               id="signal-modal-title"
               className="font-display-tight text-4xl font-black uppercase text-[#0B1221]"

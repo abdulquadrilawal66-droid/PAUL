@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PAUL_CONFIG } from '../lib/constants';
-import { BroadcastMark } from './BroadcastMark';
+import { ASSETS, PAUL_CONFIG } from '../lib/constants';
 
 interface FooterProps {
   onVerifyClick: () => void;
@@ -17,7 +16,14 @@ export function Footer({ onVerifyClick }: FooterProps) {
               href="#top"
               className="inline-flex items-center gap-2.5 text-[#0B1221] group"
             >
-              <BroadcastMark className="w-8 h-8 text-[#0B1221] transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3" />
+              <img
+                src={ASSETS.navLogo}
+                alt="$PAUL logo"
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="w-10 h-10 object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-105 group-hover:-rotate-3 shrink-0"
+              />
               <span className="font-display-tight text-4xl font-black uppercase">
                 {PAUL_CONFIG.name}
               </span>

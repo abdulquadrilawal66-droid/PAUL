@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { CrosshairMark } from './BroadcastMark';
-import { AlienPortrait } from './AlienPortrait';
+import { ASSETS } from '../lib/constants';
 
 interface IntroSequenceProps {
   visible: boolean;
@@ -70,16 +70,16 @@ export function IntroSequence({ visible, onComplete }: IntroSequenceProps) {
             ease: 'steps(2)',
           }
         )
-        // Step 5a: Alien eyes slit reveal first (exact eye Y band ~35%..49% of cropped AlienPortrait)
+        // Step 5a: Logo eyes slit reveal first
         .fromTo(
           alienWrapRef.current,
           {
             opacity: 1,
             scale: 1.08,
-            clipPath: 'inset(35% 0% 51% 0%)',
+            clipPath: 'inset(32% 0% 42% 0%)',
           },
           {
-            clipPath: 'inset(33% 0% 49% 0%)',
+            clipPath: 'inset(30% 0% 40% 0%)',
             scale: 1.04,
             duration: 0.24,
             ease: 'power2.out',
@@ -173,19 +173,21 @@ export function IntroSequence({ visible, onComplete }: IntroSequenceProps) {
         <CrosshairMark className="w-16 h-16 md:w-20 md:h-20" />
       </div>
 
-      {/* Alien face masked reveal */}
+      {/* Uniform logo masked reveal */}
       <div className="relative z-10 flex flex-col items-center justify-center px-6">
         <div
           ref={alienWrapRef}
-          className="relative w-52 sm:w-64 md:w-72 opacity-0"
-          style={{ clipPath: 'inset(35% 0% 51% 0%)' }}
+          className="relative w-48 sm:w-56 md:w-64 opacity-0"
+          style={{ clipPath: 'inset(32% 0% 42% 0%)' }}
         >
-          <div className="relative bg-[#08111F] border-2 border-[#0B1221] shadow-[6px_6px_0_#12FF1A] overflow-hidden scanline-overlay">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(18,255,26,0.16),transparent_65%)]" />
-            <AlienPortrait
-              priority
-              className="w-full"
-              alt="$PAUL incoming transmission"
+          <div className="relative bg-[#F3F1EA] border-2 border-[#0B1221] shadow-[6px_6px_0_#12FF1A] overflow-hidden p-4 aspect-square flex items-center justify-center">
+            <img
+              src={ASSETS.navLogo}
+              alt="$PAUL logo"
+              loading="eager"
+              decoding="sync"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-contain mix-blend-multiply"
             />
           </div>
         </div>
