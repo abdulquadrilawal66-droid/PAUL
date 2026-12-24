@@ -343,6 +343,43 @@
   }
 }
 
+/* Travelling green pulse along the live market feed frame border */
+@keyframes signalSweepX {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+}
+
+.animate-signal-sweep {
+  animation: signalSweepX 5.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@keyframes liveGreenPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(18, 255, 26, 0.7), 0 0 10px rgba(18, 255, 26, 0.75);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 6px rgba(18, 255, 26, 0), 0 0 14px rgba(18, 255, 26, 0.35);
+  }
+}
+
+.animate-live-green {
+  animation: liveGreenPulse 2s ease-in-out infinite;
+}
+
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -353,7 +390,9 @@
   .animate-wave-bar,
   .animate-alien-float,
   .animate-glitch-once,
-  .animate-interference-rare {
+  .animate-interference-rare,
+  .animate-signal-sweep,
+  .animate-live-green {
     animation: none !important;
   }
   .btn-broadcast-primary,

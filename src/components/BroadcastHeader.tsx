@@ -5,6 +5,7 @@ import { ASSETS, PAUL_CONFIG } from '../lib/constants';
 const NAV_ITEMS = [
   { label: 'ORIGIN', href: '#origin', id: 'origin', external: false },
   { label: 'SIGNAL', href: '#signal', id: 'signal', external: false },
+  { label: 'CHART', href: '#market', id: 'market', external: false },
   { label: 'COMMUNITY', href: '#community', id: 'community', external: false },
   { label: 'X', href: PAUL_CONFIG.xUrl, id: 'x', external: true },
 ] as const;
@@ -24,7 +25,7 @@ export function BroadcastHeader() {
   }, []);
 
   useEffect(() => {
-    const ids = ['origin', 'signal', 'community'];
+    const ids = ['origin', 'signal', 'market', 'community'];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -86,7 +87,7 @@ export function BroadcastHeader() {
                 {idx > 0 && (
                   <span
                     aria-hidden="true"
-                    className="h-4 w-px bg-[#0B1221]/25 mx-6"
+                    className="h-4 w-px bg-[#0B1221]/25 mx-3.5 lg:mx-6"
                   />
                 )}
                 <a

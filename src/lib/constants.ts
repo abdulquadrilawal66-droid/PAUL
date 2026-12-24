@@ -16,8 +16,11 @@ export const PAUL_CONFIG = {
   telegramUrl: 'https://t.me/paultoken',
   telegramHandle: 't.me/paultoken',
   contractAddress: '29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump',
+  pairAddress: 'G3SWYgPrxYwpckJN4NczXnZDsQoYKafr6bqVaNe78i5D',
   chartUrl:
-    'https://dexscreener.com/solana/29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump',
+    'https://dexscreener.com/solana/G3SWYgPrxYwpckJN4NczXnZDsQoYKafr6bqVaNe78i5D',
+  dexScreenerApiUrl:
+    'https://api.dexscreener.com/latest/dex/pairs/solana/G3SWYgPrxYwpckJN4NczXnZDsQoYKafr6bqVaNe78i5D',
   jupiterUrl:
     'https://jup.ag/swap/SOL-29B3xKbckRKTUbh3o7ahWWSrSajGrHfhCJqtraZJpump',
   chain: 'Solana',

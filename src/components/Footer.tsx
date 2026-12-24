@@ -80,6 +80,11 @@ export function Footer({ onCopyCA, copiedCA }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#market" className="hover:text-[#0A8F0F] transition-colors">
+                  Market Feed
+                </a>
+              </li>
+              <li>
                 <a href="#community" className="hover:text-[#0A8F0F] transition-colors">
                   Community
                 </a>

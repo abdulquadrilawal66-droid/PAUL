@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { IntroSequence } from './components/IntroSequence';
 import { JoinCtaSection } from './components/JoinCtaSection';
+import { MarketSignalSection } from './components/MarketSignalSection';
 import { OriginSection } from './components/OriginSection';
 import { SignalModal } from './components/SignalModal';
 import { SignalSection } from './components/SignalSection';
@@ -72,6 +73,8 @@ export default function App() {
         <OriginSection />
 
         <SignalSection />
+
+        <MarketSignalSection />
 
         <CommunitySection
           onVerifyClick={() => setModalOpen(true)}
