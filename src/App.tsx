@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { AudioToggle } from './components/AudioToggle';
 import { BroadcastHeader } from './components/BroadcastHeader';
 import { CommunitySection } from './components/CommunitySection';
 import { Footer } from './components/Footer';
@@ -52,6 +53,8 @@ export default function App() {
         open={modalOpen}
         onClose={() => setModalOpen(false)}
       />
+
+      <AudioToggle />
     </div>
   );
 }
